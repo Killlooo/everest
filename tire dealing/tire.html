@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Stoic Tyres | Endurance. Control. Legacy.</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f7f4;
+      color: #1e1e2a;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --stoic-dark: #1a2629;
+      --stoic-stone: #2e3b3e;
+      --stoic-bronze: #bc7a3e;
+      --stoic-light: #ece6dc;
+      --stoic-accent: #a5612a;
+      --stoic-card: #ffffff;
+    }
+
+    .site-header {
+      background-color: var(--stoic-dark);
+      color: white;
+      padding: 1rem 2rem;
+      border-bottom: 3px solid var(--stoic-bronze);
+    }
+
+    .header-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      font-weight: 800;
+    }
+    .logo p {
+      font-size: 0.8rem;
+      color: #cfcfcf;
+      font-style: italic;
+    }
+
+    .stoic-tagline {
+      font-size: 0.9rem;
+      border-left: 2px solid var(--stoic-bronze);
+      padding-left: 1rem;
+      font-weight: 400;
+    }
+
+    .hero {
+      background: linear-gradient(112deg, #1f2c2f 0%, #2e3f44 100%);
+      color: white;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* filter strip */
+    .filter-strip {
+      background: white;
+      border-bottom: 1px solid #e2dfd7;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,245,0.96);
+      backdrop-filter: blur(2px);
+    }
+    .filter-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      background: #f0ede8;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      color: #2c3a3f;
+    }
+    .filter-btn.active {
+      background: var(--stoic-bronze);
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .filter-btn:hover:not(.active) {
+      background: #ddd6cc;
+    }
+    .reset-btn {
+      background: var(--stoic-dark);
+      color: white;
+      border: none;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .reset-btn:hover {
+      opacity: 0.9;
+    }
+
+    /* sub-filter row */
+    .subfilter-row {
+      max-width: 1300px;
+      margin: 0.75rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      align-items: center;
+      padding-top: 0.5rem;
+      border-top: 1px solid #e2dfd7;
+    }
+    .subfilter-chip {
+      background: #e9e5dd;
+      border: none;
+      padding: 0.35rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+      color: #2c3a3f;
+    }
+    .subfilter-chip.active {
+      background: var(--stoic-bronze);
+      color: white;
+    }
+    .subfilter-chip:hover:not(.active) {
+      background: #d4cdc0;
+    }
+
+    /* product grid */
+    .products-section {
+      max-width: 1300px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid var(--stoic-bronze);
+      padding-left: 1rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2rem;
+    }
+    .product-card {
+      background: var(--stoic-card);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -12px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.15);
+    }
+    .card-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #e9e4db;
+    }
+    .card-content {
+      padding: 1.2rem 1.2rem 1.5rem;
+    }
+    .tyre-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .tyre-specs {
+      font-size: 0.75rem;
+      color: #6f6f7a;
+      margin-bottom: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .badge {
+      background: #f0ede8;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .price-tier {
+      font-weight: 700;
+      color: var(--stoic-bronze);
+      margin: 0.5rem 0;
+      font-size: 0.95rem;
+    }
+    .desc {
+      font-size: 0.85rem;
+      color: #4a4a55;
+      line-height: 1.4;
+      margin-top: 0.5rem;
+    }
+    .btn-dummy {
+      margin-top: 1rem;
+      background: none;
+      border: 1.5px solid var(--stoic-bronze);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      color: var(--stoic-dark);
+      cursor: default;
+      text-align: center;
+      display: inline-block;
+    }
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: #f3f0ea;
+      border-radius: 32px;
+      color: #5a5a66;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      background: var(--stoic-dark);
+      color: #ccc;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+    }
+    @media (max-width: 700px) {
+      .filter-container { flex-direction: column; align-items: stretch; }
+      .filter-buttons { justify-content: center; }
+      .hero h2 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-container">
+    <div class="logo">
+      <h1>STOIC TYRES</h1>
+      <p>ἀταραξία · endurance under pressure</p>
+    </div>
+    <div class="stoic-tagline">
+      Steady mile after mile · All-Weather & Heavy-Duty
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Built for the long road ahead.</h2>
+    <p>Drawing from Stoic philosophy — durability, resilience, and rational preparedness. Whether daily commutes or rugged terrain, Stoic Tyres keeps you composed and in control.</p>
+  </div>
+</section>
+
+<div class="filter-strip">
+  <div class="filter-container">
+    <div class="filter-buttons" id="categoryFilterGroup">
+      <button class="filter-btn active" data-category="all">All Tyres</button>
+      <button class="filter-btn" data-category="Vehicle Type">Vehicle Type</button>
+      <button class="filter-btn" data-category="Season">Season / Weather</button>
+      <button class="filter-btn" data-category="Terrain">Terrain / Style</button>
+      <button class="filter-btn" data-category="Size">Tyre Size</button>
+      <button class="filter-btn" data-category="Price Tier">Price Tier</button>
+    </div>
+    <button class="reset-btn" id="resetFiltersBtn">Reset all filters</button>
+  </div>
+  <div id="subfilterContainer" class="subfilter-row" style="display: none;"></div>
+</div>
+
+<section class="products-section">
+  <div class="section-title">⚡ Our Stoic Lineup</div>
+  <div id="productGridContainer" class="product-grid"></div>
+</section>
+
+<footer>
+  <p>© 2025 Stoic Tyres — Endurance. Control. Legacy. | All-weather, heavy-duty & performance tyres</p>
+  <p style="margin-top: 0.5rem; font-size: 0.7rem;">Images from free stock resources (Pexels, Unsplash — representative purposes)</p>
+</footer>
+
+<script>
+  // ------------------------------
+  // TYRE DATABASE (5 logical categories fully integrated)
+  // Vehicle Type | Season | Terrain | Size | Price Tier
+  // ------------------------------
+  
+  // FREE STOCK TYRE IMAGES (Pexels CDN - free to use)
+  const tyreImages = [
+    "https://tse3.mm.bing.net/th/id/OIP.3bIGPQFm_AFCzN2N7rA5vAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3",        // classic tyre
+    "https://images.pexels.com/photos/116675/pexels-photo-116675.jpeg?auto=compress&cs=tinysrgb&w=600",        // offroad tyre
+    "https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=600",        // car tyre
+    "https://images.pexels.com/photos/247777/pexels-photo-247777.jpeg?auto=compress&cs=tinysrgb&w=600",        // winter tyre
+    "https://images.pexels.com/photos/3802510/pexels-photo-3802510.jpeg?auto=compress&cs=tinysrgb&w=600",      // suv tyre
+    "https://images.pexels.com/photos/1164775/pexels-photo-1164775.jpeg?auto=compress&cs=tinysrgb&w=600",      // tread closeup
+    "https://images.pexels.com/photos/210182/pexels-photo-210182.jpeg?auto=compress&cs=tinysrgb&w=600",        // performance tyre
+    "https://images.pexels.com/photos/2937292/pexels-photo-2937292.jpeg?auto=compress&cs=tinysrgb&w=600"       // heavy truck tyre
+  ];
+
+  // Full tyre dataset covering all 5 category dimensions
+  const tyreData = [
+    { id: 1, name: "Stoic Apex A/T", vehicleType: "SUV", season: "All-Season", terrain: "All-Terrain", size: "17\"", fullSpec: "265/70R17", priceTier: "Mid-Range", desc: "Balanced endurance for daily drives and light trails. Long tread life, stable handling.", imageIdx: 0 },
+    { id: 2, name: "Stoic Imperator M/T", vehicleType: "Light Truck", season: "All-Weather", terrain: "Mud-Terrain", size: "18\"", fullSpec: "285/75R18", priceTier: "Premium", desc: "Aggressive mud-terrain grip with stoic durability. Self-cleaning tread.", imageIdx: 1 },
+    { id: 3, name: "Stoic Zeno Sport", vehicleType: "Passenger Car", season: "Summer", terrain: "Performance", size: "18\"", fullSpec: "245/40R18", priceTier: "Premium", desc: "Precision handling, high-speed stability. Inspired by stoic control.", imageIdx: 6 },
+    { id: 4, name: "Stoic Arktos Winter", vehicleType: "Passenger Car", season: "Winter", terrain: "Highway", size: "16\"", fullSpec: "205/55R16", priceTier: "Mid-Range", desc: "Nordic winter compound, superior ice and snow traction.", imageIdx: 3 },
+    { id: 5, name: "Stoic Atlas Highway", vehicleType: "Passenger Car", season: "All-Season", terrain: "Highway", size: "15\"", fullSpec: "195/65R15", priceTier: "Economy", desc: "Reliable commuter tyre, low rolling resistance, great value.", imageIdx: 2 },
+    { id: 6, name: "Stoic Centurion HD", vehicleType: "Heavy Duty Truck", season: "All-Weather", terrain: "Highway", size: "20\"", fullSpec: "315/80R22.5", priceTier: "Heavy-Duty Commercial", desc: "Built for extreme loads, maximum durability for fleets.", imageIdx: 7 },
+    { id: 7, name: "Stoic Valiant All-Weather", vehicleType: "SUV", season: "All-Weather", terrain: "All-Terrain", size: "17\"", fullSpec: "225/65R17", priceTier: "Mid-Range", desc: "Year-round confidence, 3PMSF rated. Stoic resilience.", imageIdx: 4 },
+    { id: 8, name: "Stoic Nomad O/R", vehicleType: "Light Truck", season: "All-Season", terrain: "Off-Road", size: "18\"", fullSpec: "275/65R18", priceTier: "Premium", desc: "Rock-crawling capability, reinforced sidewalls.", imageIdx: 1 },
+    { id: 9, name: "Stoic Solstice Summer", vehicleType: "Passenger Car", season: "Summer", terrain: "Performance", size: "17\"", fullSpec: "225/45R17", priceTier: "Economy", desc: "Affordable summer grip, composed cornering.", imageIdx: 6 },
+    { id: 10, name: "Stoic Mammoth Commercial", vehicleType: "Heavy Duty Truck", season: "All-Weather", terrain: "Highway", size: "20\"", fullSpec: "12R22.5", priceTier: "Heavy-Duty Commercial", desc: "Long-haul champion, high scrub resistance.", imageIdx: 7 },
+    { id: 11, name: "Stoic Trailblazer A/T", vehicleType: "SUV", season: "All-Season", terrain: "All-Terrain", size: "16\"", fullSpec: "235/70R16", priceTier: "Mid-Range", desc: "Versatile trail and tarmac balance.", imageIdx: 0 },
+    { id: 12, name: "Stoic Zen Winter", vehicleType: "Passenger Car", season: "Winter", terrain: "Highway", size: "15\"", fullSpec: "195/60R15", priceTier: "Economy", desc: "Entry-level winter safety, stoic reliability.", imageIdx: 3 },
+    { id: 13, name: "Stoic Tempest All-Weather", vehicleType: "SUV", season: "All-Weather", terrain: "All-Terrain", size: "18\"", fullSpec: "235/60R18", priceTier: "Premium", desc: "Severe snow service rated, ultimate composure.", imageIdx: 4 },
+    { id: 14, name: "Stoic Dirtmaster M/T", vehicleType: "Light Truck", season: "All-Season", terrain: "Mud-Terrain", size: "20\"", fullSpec: "33x12.5R20", priceTier: "Premium", desc: "Extreme off-road warrior. Mud, rock, sand.", imageIdx: 1 },
+    { id: 15, name: "Stoic Metro Touring", vehicleType: "Passenger Car", season: "All-Season", terrain: "Highway", size: "16\"", fullSpec: "205/60R16", priceTier: "Economy", desc: "Smooth, quiet, economical. Stoic practicality.", imageIdx: 2 },
+    { id: 16, name: "Stoic Spartan LT", vehicleType: "Light Truck", season: "All-Weather", terrain: "All-Terrain", size: "17\"", fullSpec: "245/75R17", priceTier: "Mid-Range", desc: "Heavy-duty sidewall, excellent load capacity.", imageIdx: 5 },
+    { id: 17, name: "Stoic Glacier Winter+", vehicleType: "SUV", season: "Winter", terrain: "Off-Road", size: "18\"", fullSpec: "265/60R18", priceTier: "Premium", desc: "Severe winter traction with off-road capability.", imageIdx: 3 },
+    { id: 18, name: "Stoic Apex 2 Highway", vehicleType: "Passenger Car", season: "Summer", terrain: "Highway", size: "16\"", fullSpec: "205/55R16", priceTier: "Economy", desc: "Eco-friendly compound, low noise.", imageIdx: 2 }
+  ];
+
+  // Helper: get image URL
+  function getImageForTyre(tyre) {
+    return tyreImages[tyre.imageIdx % tyreImages.length];
+  }
+
+  // Global state
+  let currentMainCategory = "all";       // "all", "Vehicle Type", "Season", "Terrain", "Size", "Price Tier"
+  let currentSubValue = null;            // selected subfilter value (e.g., "SUV", "Winter", "Premium", etc.)
+
+  // DOM elements
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const resetBtn = document.getElementById('resetFiltersBtn');
+  const gridContainer = document.getElementById('productGridContainer');
+  const subfilterContainer = document.getElementById('subfilterContainer');
+
+  // Helper: get distinct options based on main category
+  function getDistinctOptions(mainCat) {
+    if (mainCat === "all") return [];
+    let key = "";
+    switch(mainCat) {
+      case "Vehicle Type": key = "vehicleType"; break;
+      case "Season": key = "season"; break;
+      case "Terrain": key = "terrain"; break;
+      case "Size": key = "size"; break;
+      case "Price Tier": key = "priceTier"; break;
+      default: return [];
+    }
+    const values = tyreData.map(t => t[key]);
+    return [...new Set(values)].sort();
+  }
+
+  // Core filtering logic
+  function getFilteredTyres() {
+    if (currentMainCategory === "all") {
+      return tyreData;
+    }
+    // If main category selected but no sub-value selected → show all tyres from that category? Actually we want to show ALL tyres that belong to that category domain? 
+    // But better: if main category active and no subfilter -> show ALL tyres (since user hasn't drilled down). That matches UX expectation.
+    if (!currentSubValue) {
+      return tyreData;
+    }
+    let key = "";
+    switch(currentMainCategory) {
+      case "Vehicle Type": key = "vehicleType"; break;
+      case "Season": key = "season"; break;
+      case "Terrain": key = "terrain"; break;
+      case "Size": key = "size"; break;
+      case "Price Tier": key = "priceTier"; break;
+      default: return tyreData;
+    }
+    return tyreData.filter(tyre => tyre[key] === currentSubValue);
+  }
+
+  // Render subfilter chips dynamically
+  function renderSubFilters() {
+    if (currentMainCategory === "all") {
+      subfilterContainer.style.display = "none";
+      currentSubValue = null;
+      return;
+    }
+    const options = getDistinctOptions(currentMainCategory);
+    if (options.length === 0) {
+      subfilterContainer.style.display = "none";
+      return;
+    }
+    subfilterContainer.style.display = "flex";
+    subfilterContainer.innerHTML = "";
+    
+    // "All" chip - clears subfilter but keeps main category active
+    const allChip = document.createElement("button");
+    allChip.textContent = `All ${currentMainCategory}`;
+    allChip.className = "subfilter-chip";
+    if (currentSubValue === null) allChip.classList.add("active");
+    allChip.addEventListener("click", () => {
+      currentSubValue = null;
+      renderSubFilters();
+      renderProducts();
+      updateMainButtonActiveState();
+    });
+    subfilterContainer.appendChild(allChip);
+    
+    // Option chips
+    options.forEach(opt => {
+      const chip = document.createElement("button");
+      chip.textContent = opt;
+      chip.className = "subfilter-chip";
+      if (currentSubValue === opt) chip.classList.add("active");
+      chip.addEventListener("click", () => {
+        currentSubValue = opt;
+        renderSubFilters();
+        renderProducts();
+        updateMainButtonActiveState();
+      });
+      subfilterContainer.appendChild(chip);
+    });
+  }
+  
+  // Highlight main category button
+  function updateMainButtonActiveState() {
+    filterBtns.forEach(btn => {
+      const cat = btn.getAttribute("data-category");
+      if ((cat === currentMainCategory) || (currentMainCategory === "all" && cat === "all")) {
+        btn.classList.add("active");
+      } else {
+        btn.classList.remove("active");
+      }
+    });
+  }
+  
+  // Render product grid
+  function renderProducts() {
+    const filtered = getFilteredTyres();
+    if (filtered.length === 0) {
+      gridContainer.innerHTML = `<div class="no-results"><strong>⛰️ No tyres match your selection.</strong><br>Try a different filter or reset to see our full Stoic lineup.</div>`;
+      return;
+    }
+    const html = filtered.map(tyre => {
+      const imgUrl = getImageForTyre(tyre);
+      return `
+        <div class="product-card">
+          <img class="card-img" src="${imgUrl}" alt="${tyre.name}" loading="lazy" onerror="this.src='https://images.pexels.com/photos/169026/pexels-photo-169026.jpeg?auto=compress&cs=tinysrgb&w=600'">
+          <div class="card-content">
+            <div class="tyre-name">${tyre.name}</div>
+            <div class="tyre-specs">
+              <span class="badge">${tyre.vehicleType}</span>
+              <span class="badge">${tyre.season}</span>
+              <span class="badge">${tyre.terrain}</span>
+              <span class="badge">${tyre.size}</span>
+            </div>
+            <div class="price-tier">${tyre.priceTier} · ${tyre.fullSpec}</div>
+            <div class="desc">${tyre.desc}</div>
+            <div class="btn-dummy">🛞 Stoic engineered</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    gridContainer.innerHTML = html;
+  }
+  
+  // Set main category (called when user clicks category button)
+  function setMainCategory(category) {
+    currentMainCategory = category;
+    currentSubValue = null;
+    renderSubFilters();
+    renderProducts();
+    updateMainButtonActiveState();
+  }
+  
+  // Reset all filters
+  function resetFilters() {
+    currentMainCategory = "all";
+    currentSubValue = null;
+    renderSubFilters();
+    renderProducts();
+    updateMainButtonActiveState();
+  }
+  
+  // Event listeners for main filter buttons
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      const selectedCat = btn.getAttribute("data-category");
+      setMainCategory(selectedCat);
+    });
+  });
+  
+  resetBtn.addEventListener("click", resetFilters);
+  
+  // Initial render
+  resetFilters();
+</script>
+</body>
+</html>
